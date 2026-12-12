@@ -1,0 +1,51 @@
+{
+  "method": "EphemerisConvertCoordinates",
+  "scenarios": {
+    "point-a-telescope": {
+      "question": "Where should I point a telescope for a known right ascension and declination?",
+      "read": "Azimuth is measured from north. The altitude values give the direction above the horizon.",
+      "show": [
+        "azimuthDegrees",
+        "trueAltitudeDegrees",
+        "apparentAltitudeDegrees"
+      ],
+      "parameters": {
+        "time": "2000-01-01T12:00:00Z",
+        "from": "Equatorial",
+        "to": "Horizontal",
+        "longitudeDegrees": 80,
+        "latitudeDegrees": 20,
+        "observerLatitude": 23,
+        "observerLongitude": 90
+      }
+    },
+    "convert-an-ecliptic-point": {
+      "question": "What equatorial coordinates match this ecliptic point?",
+      "read": "Read the right ascension and declination in degrees.",
+      "show": [
+        "rightAscensionDegrees",
+        "declinationDegrees"
+      ],
+      "parameters": {
+        "time": "2000-01-01T12:00:00Z",
+        "from": "Ecliptic",
+        "to": "Equatorial",
+        "longitudeDegrees": 90,
+        "latitudeDegrees": 0
+      }
+    },
+    "refraction-near-horizon": {
+      "question": "How does refraction shift an object a few degrees above the horizon?",
+      "read": "Compare the true input altitude with the apparent altitude in the result.",
+      "show": [
+        "apparentAltitudeDegrees"
+      ],
+      "parameters": {
+        "from": "TrueAltitude",
+        "to": "ApparentAltitude",
+        "latitudeDegrees": 5,
+        "longitudeDegrees": 0
+      }
+    }
+  }
+}
