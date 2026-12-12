@@ -32,7 +32,7 @@ Run the commands from this repository. Replace `point-a-telescope` with any scen
 
 ### Python
 
-Use Python 3.10+ and Git. Activate a virtual environment before installing.
+Use Python 3.10 or later. Activate a virtual environment before installing.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -41,10 +41,10 @@ python run.py point-a-telescope
 
 ### Node.js
 
-Use Node.js 22+ and Git.
+Use Node.js 22 or later.
 
 ```sh
-npm install
+npm ci
 node run.cjs point-a-telescope
 ```
 
@@ -79,7 +79,7 @@ dart run run.dart point-a-telescope
 
 ### PHP
 
-Use PHP 8.1 or later with HTTPS support and Git.
+Use PHP 8.1 or later with the OpenSSL extension enabled and Git.
 
 ```sh
 git clone https://github.com/VedAstro/VedAstro.PHP.git .sdk-php
