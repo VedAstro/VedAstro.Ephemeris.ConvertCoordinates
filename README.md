@@ -1,18 +1,68 @@
-# VedAstro Ephemeris · Sky Coordinate & Refraction Conversion
+# 🧭 Sky Coordinate Converter · VedAstro Ephemeris
 
-Transform ecliptic, equatorial, and horizontal coordinates, with atmospheric refraction when applicable. Each example uses an official VedAstro SDK and runs on the public API free tier.
+![Compass arrow pointing to 78 degrees azimuth with 26 degrees apparent altitude](./docs/example.png)
 
-[Open the API builder](https://vedastro.org/Swiss-Ephemeris-Sky-Coordinates-Altitude-Azimuth-Converter-Free-API-Builder.html) · [Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS)
+Turn sky coordinates into a telescope pointing direction. Convert ecliptic, equatorial, and horizon coordinates.
 
-## Pick a scenario
+**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Sky-Coordinates-Altitude-Azimuth-Converter-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
-| Scenario | What it answers | What to read |
-| --- | --- | --- |
-| `point-a-telescope` | Where should I point a telescope for a known right ascension and declination? | Azimuth is measured from north. The altitude values give the direction above the horizon. |
-| `convert-an-ecliptic-point` | What equatorial coordinates match this ecliptic point? | Read the right ascension and declination in degrees. |
-| `refraction-near-horizon` | How does refraction shift an object a few degrees above the horizon? | Compare the true input altitude with the apparent altitude in the result. |
+## 🚀 Run an example
 
-For the first scenario, the SDK calls `EphemerisConvertCoordinates` with the following parameters. Edit [scenarios.json](scenarios.json) to try your own inputs. Times with a trailing `Z` are in UTC.
+Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
+
+**Python 3.10+** · Activate a virtual environment before installing.
+
+```sh
+python -m pip install -r requirements.txt
+python run.py point-a-telescope
+```
+
+**Node.js 22+**
+
+```sh
+npm ci
+node run.cjs point-a-telescope
+```
+
+The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
+
+## 🎯 Pick a scenario
+
+1. **Where should I point a telescope for a known right ascension and declination?**
+   Run `point-a-telescope`. Azimuth is measured from north. The altitude values give the direction above the horizon.
+
+2. **What equatorial coordinates match this ecliptic point?**
+   Run `convert-an-ecliptic-point`. Read the right ascension and declination in degrees.
+
+3. **How does refraction shift an object a few degrees above the horizon?**
+   Run `refraction-near-horizon`. Compare the true input altitude with the apparent altitude in the result.
+
+4. **How large is the refraction correction just above the horizon?**
+   Run `refraction-at-one-degree`. Read refractionDegrees and compare it with the five-degree example.
+
+5. **How do I convert this equatorial position back to the ecliptic?**
+   Run `equatorial-to-ecliptic`. Use longitudeDegrees and latitudeDegrees as the ecliptic coordinates.
+
+Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
+
+## 📊 Read a result
+
+**Where should I point a telescope for a known right ascension and declination?**
+
+Azimuth is measured from north. The altitude values give the direction above the horizon. Here is a shortened result from the live API. Decimals are rounded for readability.
+
+```json
+{
+  "azimuthDegrees": 78.0401086,
+  "trueAltitudeDegrees": 25.84755667,
+  "apparentAltitudeDegrees": 25.88045643
+}
+```
+
+<details>
+<summary>See the inputs for this request</summary>
+
+The SDK calls `EphemerisConvertCoordinates` with these inputs.
 
 ```json
 {
@@ -26,29 +76,12 @@ For the first scenario, the SDK calls `EphemerisConvertCoordinates` with the fol
 }
 ```
 
-## Run it with an SDK
+</details>
 
-Run the commands from this repository. Replace `point-a-telescope` with any scenario name from the table. The scripts print the relevant fields from the response.
+## 🧰 More SDKs
 
-### Python
-
-Use Python 3.10 or later. Activate a virtual environment before installing.
-
-```sh
-python -m pip install -r requirements.txt
-python run.py point-a-telescope
-```
-
-### Node.js
-
-Use Node.js 22 or later.
-
-```sh
-npm ci
-node run.cjs point-a-telescope
-```
-
-### Java
+<details>
+<summary>Java</summary>
 
 Use JDK 21 and Git. Set `JAVA_HOME` to your JDK. On Windows, enter `.sdk-java`, run `.\mvnw.cmd -DskipTests package`, then return to the example directory for the `java` command.
 
@@ -59,7 +92,10 @@ git -C .sdk-java checkout --detach ecc37ecdf4f4ecfe9f05a39e83f929fea062ca5d
 java --class-path .sdk-java/target/vedastro-1.0.0.jar Run.java point-a-telescope
 ```
 
-### Go
+</details>
+
+<details>
+<summary>Go</summary>
 
 Use Go 1.26 or later.
 
@@ -68,7 +104,10 @@ go mod download
 go run . point-a-telescope
 ```
 
-### Dart
+</details>
+
+<details>
+<summary>Dart</summary>
 
 Use Dart 3 and Git.
 
@@ -77,7 +116,10 @@ dart pub get
 dart run run.dart point-a-telescope
 ```
 
-### PHP
+</details>
+
+<details>
+<summary>PHP</summary>
 
 Use PHP 8.1 or later with the OpenSSL extension enabled and Git.
 
@@ -87,4 +129,8 @@ git -C .sdk-php checkout --detach 03a0ae047fdf0038aae6c9b1385970cabccc7ee1
 php run.php point-a-telescope
 ```
 
-When running many scenarios on the free tier, pause if the API reports HTTP 429.
+</details>
+
+If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
+
+[Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)

@@ -46,6 +46,36 @@
         "latitudeDegrees": 5,
         "longitudeDegrees": 0
       }
+    },
+    "refraction-at-one-degree": {
+      "question": "How large is the refraction correction just above the horizon?",
+      "read": "Read refractionDegrees and compare it with the five-degree example.",
+      "show": [
+        "trueAltitudeDegrees",
+        "apparentAltitudeDegrees",
+        "refractionDegrees"
+      ],
+      "parameters": {
+        "from": "TrueAltitude",
+        "to": "ApparentAltitude",
+        "latitudeDegrees": 1,
+        "longitudeDegrees": 0
+      }
+    },
+    "equatorial-to-ecliptic": {
+      "question": "How do I convert this equatorial position back to the ecliptic?",
+      "read": "Use longitudeDegrees and latitudeDegrees as the ecliptic coordinates.",
+      "show": [
+        "longitudeDegrees",
+        "latitudeDegrees"
+      ],
+      "parameters": {
+        "time": "2000-01-01T12:00:00Z",
+        "from": "Equatorial",
+        "to": "Ecliptic",
+        "longitudeDegrees": 90,
+        "latitudeDegrees": 23.44
+      }
     }
   }
 }
