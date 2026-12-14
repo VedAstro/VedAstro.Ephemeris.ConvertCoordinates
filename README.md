@@ -6,6 +6,16 @@ Turn sky coordinates into a telescope pointing direction. Convert ecliptic, equa
 
 **[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Sky-Coordinates-Altitude-Azimuth-Converter-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
 
+## Where should an observer look for a catalog target?
+
+A sky catalog can give a direction in right ascension and declination. An observer needs a compass bearing and a height above the horizon. Converting to azimuth and altitude requires both the time and the site because Earth turns under the sky. [Swiss Ephemeris horizontal coordinates and altitude](https://www.astro.com/swisseph/swephprg.htm#swe_azalt-horizontal-coordinates-azimuth-altitude).
+
+### Preparing a finder chart
+
+Enter the target’s equatorial coordinates in the builder’s degree units. Convert right ascension in hours to degrees by multiplying by 15. Choose the horizontal output and enter the observing site and time. Use the north-based azimuth for the bearing and compare true and apparent altitude to see the modeled effect of atmospheric refraction.
+
+For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
+
 ## 🚀 Run an example
 
 Clone this repo, then run either set of commands from its root. The examples use the official SDKs and work on the public free tier. Pick any scenario name from the list below.
