@@ -1,10 +1,45 @@
 # 🧭 Sky Coordinate Converter · VedAstro Ephemeris
 
-![Compass arrow pointing to 78 degrees azimuth with 26 degrees apparent altitude](./docs/example.png)
-
 Turn sky coordinates into a telescope pointing direction. Convert ecliptic, equatorial, and horizon coordinates.
 
-**[Try the API builder ↗](https://vedastro.org/Swiss-Ephemeris-Sky-Coordinates-Altitude-Azimuth-Converter-Free-API-Builder.html)** · [Pick a scenario](#-pick-a-scenario) · [Run an example](#-run-an-example) · [Read a result](#-read-a-result)
+[**Try the live API builder ↗**](https://vedastro.org/Swiss-Ephemeris-Sky-Coordinates-Altitude-Azimuth-Converter-Free-API-Builder.html) · [Explore the sky ↗](https://vedastro.org/Swiss-Ephemeris-Sky-Explorer.html) · [Run an SDK example](#-run-an-example)
+
+[![Compass arrow pointing to 78 degrees azimuth with 26 degrees apparent altitude](./docs/example.png)](https://vedastro.org/Swiss-Ephemeris-Sky-Coordinates-Altitude-Azimuth-Converter-Free-API-Builder.html)
+
+## Worked example
+
+**Where should I point a telescope for a known right ascension and declination?**
+
+Open the live builder, paste this into **Request JSON**, and run the request. You can try it without an API key.
+
+```json
+{
+  "time": "2000-01-01T12:00:00Z",
+  "from": "Equatorial",
+  "to": "Horizontal",
+  "longitudeDegrees": 80,
+  "latitudeDegrees": 20,
+  "observerLatitude": 23,
+  "observerLongitude": 90
+}
+```
+
+The target was at **78.04° azimuth** clockwise from north and **25.85° true altitude**. The modeled apparent altitude was **25.88°**.
+
+<details>
+<summary>See the API response excerpt</summary>
+
+Values are rounded for readability.
+
+```json
+{
+  "azimuthDegrees": 78.0401086,
+  "trueAltitudeDegrees": 25.84755667,
+  "apparentAltitudeDegrees": 25.88045643
+}
+```
+
+</details>
 
 ## Where should an observer look for a catalog target?
 
@@ -13,8 +48,6 @@ A sky catalog can give a direction in right ascension and declination. An observ
 ### Preparing a finder chart
 
 Enter the target’s equatorial coordinates in the builder’s degree units. Convert right ascension in hours to degrees by multiplying by 15. Choose the horizontal output and enter the observing site and time. Use the north-based azimuth for the bearing and compare true and apparent altitude to see the modeled effect of atmospheric refraction.
-
-For a production integration, see [API pricing and key purchase options](https://vedastro.org/Developer-API-Pricing.html).
 
 ## 🚀 Run an example
 
@@ -54,39 +87,6 @@ The same scenarios also run in [Java, Go, Dart, and PHP](#-more-sdks).
    Run `equatorial-to-ecliptic`. Use longitudeDegrees and latitudeDegrees as the ecliptic coordinates.
 
 Edit the inputs and output fields in [scenarios.json](./scenarios.json) to make a scenario your own. A trailing `Z` in a timestamp means UTC.
-
-## 📊 Read a result
-
-**Where should I point a telescope for a known right ascension and declination?**
-
-Azimuth is measured from north. The altitude values give the direction above the horizon. Here is a shortened result from the live API. Decimals are rounded for readability.
-
-```json
-{
-  "azimuthDegrees": 78.0401086,
-  "trueAltitudeDegrees": 25.84755667,
-  "apparentAltitudeDegrees": 25.88045643
-}
-```
-
-<details>
-<summary>See the inputs for this request</summary>
-
-The SDK calls `EphemerisConvertCoordinates` with these inputs.
-
-```json
-{
-  "time": "2000-01-01T12:00:00Z",
-  "from": "Equatorial",
-  "to": "Horizontal",
-  "longitudeDegrees": 80,
-  "latitudeDegrees": 20,
-  "observerLatitude": 23,
-  "observerLongitude": 90
-}
-```
-
-</details>
 
 ## 🧰 More SDKs
 
@@ -144,3 +144,5 @@ php run.php point-a-telescope
 If you hit the free-tier limit while trying several examples, wait a minute and run the next one.
 
 [Browse all Ephemeris repos from the Python index](https://github.com/VedAstro/VedAstro.Ephemeris.Python) · [Node.js index](https://github.com/VedAstro/VedAstro.Ephemeris.NodeJS) · [MIT license](./LICENSE)
+
+Free API requests are rate limited. For projects that need unlimited calls, VedAstro offers an optional **$1/month plan**. [Developer API pricing](https://vedastro.org/Developer-API-Pricing.html)
